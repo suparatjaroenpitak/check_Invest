@@ -1,0 +1,16 @@
+﻿
+@model List<YourApp.Models.Stock>
+@foreach (var s in Model)
+{
+    var cls = s.Status == "buy" ? "card-buy" : s.Status == "hold" ? "card-hold" : s.Status == "sell" ? "card-sell" : "card-caution";
+    <div class="ui fluid card @cls" style="margin-bottom:1em; padding:1em">
+        <h3>@s.Symbol - @s.Name</h3>
+        <p>ราคา: <strong>@s.CurrentPrice.ToString("F2")</strong> | EMA: <strong>@(s.Ema?.ToString("F2") ?? "-")</strong></p>
+        <p>สถานะ: <strong>@s.Status</strong></p>
+        @if (s.BuyAt.HasValue)
+        {
+            <p>ซื้อที่: @s.BuyAt.Value.ToString("F2") | ขายที่: @s.SellAt.Value.ToString("F2")</p>
+        }
+
+    </div>
+}

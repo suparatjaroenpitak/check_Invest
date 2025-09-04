@@ -1,0 +1,556 @@
+﻿@{
+    ViewBag.Title = "วิเคราะห์หุ้นสหรัฐ - วิเคราะห์ EMA";
+}
+
+
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Include Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
+
+    <style>
+        /* Spotify Theme - Default is Dark */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #121212; /* Dark background */
+            color: white; /* Light text */
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+            /* Light theme for body */
+            body.light {
+                background-color: #f8f8f8; /* Light background */
+                color: #121212; /* Dark text */
+            }
+
+        .container {
+            max-width: 480px;
+            margin: 20px auto;
+            padding: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        select, input[type=text], button {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 12px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 8px;
+        }
+
+        select, input[type=text] {
+            background-color: #282828; /* Darker input background */
+            color: white;
+        }
+
+        /* Light theme for inputs */
+        body.light select, body.light input[type=text] {
+            background-color: #e6e6e6; /* Lighter input background */
+            color: #121212;
+        }
+
+        button {
+            background-color: #1db954; /* Spotify green */
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+            button:hover {
+                background-color: #1ed760; /* Slightly lighter green on hover */
+            }
+
+        .card-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 1.3rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            /* Default card background for dark mode */
+            background-color: #333;
+            color: white;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Light theme for general cards */
+        body.light .card {
+            background-color: #fff; /* White card background in light mode */
+            color: #121212;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Specific card colors based on Status */
+        .card.red { /* ควรขาย, ตัดขาดทุน, สัญญาณขายแข็งแกร่ง */
+            background-color: #b33939; /* Red for Sell / Loss Cut */
+            color: white;
+        }
+
+        .card.green { /* ควรซื้อ, สัญญาณซื้อแข็งแกร่ง */
+            background-color: #27ae60; /* Green for Buy */
+            color: white;
+        }
+
+        .card.orange { /* ไม่สามารถวิเคราะห์ได้ */
+            background-color: #e67e22; /* Orange for Cannot Analyze */
+            color: white;
+        }
+
+        .card.gray { /* ถือไว้ก่อน, พักตัว/Sideways, รอการยืนยัน, สัญญาณซื้ออ่อนแอ, สัญญาณขายอ่อนแอ */
+            background-color: #7f8c8d; /* Gray for Hold */
+            color: white;
+        }
+
+        .card .symbol {
+            font-weight: 700;
+            font-size: 1.6rem;
+        }
+
+        .card .name {
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .card .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .loading {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #1db954;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 40px auto;
+        }
+
+        @@keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @@media (max-width: 599px) {
+            /* Styles for smaller screens (mobile first) */
+            body {
+                padding: 5px; /* Add some padding on smaller screens */
+            }
+
+            .container {
+                margin: 10px auto;
+                padding: 5px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+
+                .card .symbol {
+                    font-size: 1.4rem;
+                }
+            /* The following redundant rules have been removed as they are already defined globally */
+        }
+
+        @@media (min-width: 600px) {
+            .container {
+                max-width: 700px;
+            }
+
+            .card {
+                font-size: 1.5rem;
+                padding: 25px;
+            }
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7); /* Dark transparent background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000; /* Ensure it's on top */
+        }
+
+        .modal-content {
+            background-color: #333; /* Dark background for modal content */
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto; /* Enable scrolling if content is too long */
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        body.light .modal-content {
+            background-color: #fff; /* Light background for modal content */
+            color: #121212;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-content h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .modal-chart-canvas {
+            width: 100% !important; /* Ensure canvas takes full width of modal content */
+            height: 400px; /* Standard height for modal chart */
+            background-color: transparent; /* Chart.js handles background */
+        }
+
+        .modal-content button {
+            align-self: flex-end; /* Align close button to the right */
+            margin-top: 15px;
+            width: auto; /* Override 100% width for modal button */
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>วิเคราะห์ หุ้นสหรัฐ (วิเคราะห์ EMA , และอื่นๆ)</h1>
+
+        <input type="text" id="searchInput" placeholder="ค้นหา Symbol หรือ ชื่อหุ้น..." autocomplete="off" />
+
+        <button id="btnSearch">ค้นหา</button>
+        <!-- Removed btnTopBuyStocks as the corresponding C# action is not present -->
+
+        <div id="loading" class="loading" style="display:none;"></div>
+
+        <div id="cardList" class="card-list"></div>
+    </div>
+
+    <!-- Chart Modal Structure -->
+    <div id="chartModal" class="modal-overlay" style="display:none;">
+        <div class="modal-content">
+            <h2 id="modalStockSymbol"></h2>
+            <canvas id="modalStockChartCanvas" class="modal-chart-canvas"></canvas>
+            <button id="closeModalBtn">ปิด</button>
+        </div>
+    </div>
+
+    <script>
+        // Store Chart instances to destroy them later
+        var chartInstances = {};
+
+        function getStatusClass(status) {
+            switch (status) {
+                case "ควรขาย":
+                case "ตัดขาดทุน":
+                case "สัญญาณขายแข็งแกร่ง":
+                    return "gray";
+                case "ควรซื้อ":
+                case "สัญญาณซื้อแข็งแกร่ง":
+                    return "gray";
+                case "ไม่สามารถวิเคราะห์ได้":
+                    return "gray";
+                case "ถือไว้ก่อน":
+                case "พักตัว/Sideways":
+                case "รอการยืนยัน":
+                case "สัญญาณซื้ออ่อนแอ":
+                case "สัญญาณขายอ่อนแอ":
+                    return "gray";
+                case "ถือต่อ (มีกำไร)": // Added new status
+                case "ถือต่อ (ระวัง)": // Added new status
+                    return "gray"; // Or a new color if desired
+                default:
+                    return "gray";
+            }
+        }
+        function renderChart(canvasId, historicalPrices, stockSymbol, isModal = false) {
+            var ctx = document.getElementById(canvasId);
+            if (!ctx) {
+                console.error("Canvas element not found:", canvasId);
+                return;
+            }
+
+            // Destroy existing chart instance if it exists
+            if (chartInstances[canvasId]) {
+                chartInstances[canvasId].destroy();
+                delete chartInstances[canvasId];
+            }
+            var labels = historicalPrices.map(p => new Date(p.TimestampMs).toLocaleDateString());
+            var data = historicalPrices.map(p => p.Price);
+
+            let maxTicks = isModal ? 10 : 5; // Fewer ticks for small cards, more for modals
+            if ($(window).width() < 600) { // For screens smaller than 600px (typical mobile portrait)
+                maxTicks = isModal ? 6 : 3; // Even fewer ticks for mobile
+            }
+
+            var chartOptions = {
+                responsive: true,
+                maintainAspectRatio: !isModal, // Maintain aspect ratio for card charts, not for modal
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            color: $('body').hasClass('light') ? '#121212' : 'white' // Text color based on theme
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return context.dataset.label + ': ' + context.parsed.y.toFixed(2) + ' USD';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            color: $('body').hasClass('light') ? '#121212' : 'white', // X-axis label color
+                            autoSkip: true,
+                            maxTicksLimit: maxTicks, // Dynamic maxTicksLimit
+                            maxRotation: 45, // Rotate labels to prevent overlap
+                            minRotation: 0
+                        },
+                        grid: {
+                            color: $('body').hasClass('light') ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)' // Grid line color
+                        }
+                    },
+                    y: {
+                        ticks: {
+                            color: $('body').hasClass('light') ? '#121212' : 'white' // Y-axis label color
+                        },
+                        grid: {
+                            color: $('body').hasClass('light') ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)' // Grid line color
+                        }
+                    }
+                }
+            };
+
+            chartInstances[canvasId] = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: stockSymbol + ' ราคาปิด',
+                        data: data,
+                        borderColor: '#1db954', // Spotify green
+                        backgroundColor: 'rgba(29, 185, 84, 0.2)', // Light green fill
+                        borderWidth: 2,
+                        pointRadius: 0, // Hide data points
+                        fill: true,
+                        tension: 0.1 // Smooth line
+                    }]
+                },
+                options: chartOptions
+            });
+        }
+
+        function createCard(stock, index) {
+            var card = $('<div>').addClass('card').addClass(getStatusClass(stock.Status));
+            card.append($('<div>').addClass('symbol').text(stock.Symbol));
+            card.append($('<div>').addClass('name').text(stock.Name));
+            card.append($('<div>').text("สถานะ: " + stock.Status));
+
+            if (stock.RecommendationDetail && stock.RecommendationDetail.trim() !== "") {
+                // Use pre-wrap to respect newlines in RecommendationDetail
+                card.append($('<div>').html("คำแนะนำ: <pre style='white-space: pre-wrap; margin: 0; font-family: inherit; font-size: inherit; color: inherit;'>" + stock.RecommendationDetail.trim() + "</pre>"));
+            } else if (stock.Recommendation) {
+                card.append($('<div>').text("คำแนะนำ: " + stock.Recommendation));
+            }
+
+            card.append($('<div>').text("ราคาปัจจุบัน: " + (stock.CurrentPrice > 0 ? stock.CurrentPrice.toFixed(2) + " USD" : "-")));
+            card.append($('<div>').text("EMA: " + (stock.EMA > 0 ? stock.EMA.toFixed(2) : "-")));
+            card.append($('<div>').text("RSI: " + (stock.RSI > 0 ? stock.RSI.toFixed(2) : "-"))); // แสดง RSI
+            card.append($('<div>').text("ปริมาณการซื้อขาย: " + (stock.Volume > 0 ? stock.Volume.toLocaleString() : "-"))); // แสดง Volume
+
+            // Add new Wall Street indicators
+            card.append($('<div>').text("MACD: " + (stock.MACD != 0 ? stock.MACD.toFixed(2) : "-")));
+            card.append($('<div>').text("Signal Line: " + (stock.SignalLine != 0 ? stock.SignalLine.toFixed(2) : "-")));
+            card.append($('<div>').text("Bollinger Upper: " + (stock.BollingerUpper != 0 ? stock.BollingerUpper.toFixed(2) : "-")));
+            card.append($('<div>').text("Bollinger Middle: " + (stock.BollingerMiddle != 0 ? stock.BollingerMiddle.toFixed(2) : "-")));
+            card.append($('<div>').text("Bollinger Lower: " + (stock.BollingerLower != 0 ? stock.BollingerLower.toFixed(2) : "-")));
+            card.append($('<div>').text("Stochastic %K: " + (stock.StochasticK != 0 ? stock.StochasticK.toFixed(2) : "-")));
+            card.append($('<div>').text("Stochastic %D: " + (stock.StochasticD != 0 ? stock.StochasticD.toFixed(2) : "-")));
+
+
+            // Add Support and Resistance levels, now explicitly mentioning Fibonacci levels
+            // Updated Fibonacci labels to reflect new percentages (less deep supports)
+            card.append($('<div>').text("แนวรับ Fibonacci 1 (38.2%): " + (stock.Support1 > 0 ? stock.Support1.toFixed(2) + " USD" : "-")));
+            card.append($('<div>').text("แนวรับ Fibonacci 2 (50%): " + (stock.Support2 > 0 ? stock.Support2.toFixed(2) + " USD" : "-")));
+            card.append($('<div>').text("แนวต้าน Fibonacci 1 (23.6%): " + (stock.Resistance1 > 0 ? stock.Resistance1.toFixed(2) + " USD" : "-")));
+            card.append($('<div>').text("แนวต้านทะลุ Fibonacci (161.8% Ext.): " + (stock.BreakoutResistance > 0 ? stock.BreakoutResistance.toFixed(2) + " USD" : "-")));
+            card.append($('<div>').text("ราคาแนะนำซื้อ: " + (stock.BuyPrice > 0 ? stock.BuyPrice.toFixed(2) + " USD" : "-")));
+            card.append($('<div>').text("ราคาแนะนำขาย: " + (stock.SellPrice > 0 ? stock.SellPrice.toFixed(2) + " USD" : "-")));
+            card.append($('<div>').text("ภาวะตลาดโดยรวม: " + stock.MarketSentiment)); // แสดงภาวะตลาดโดยรวม
+
+            // Display Purchase Price if available
+            if (stock.PurchasePrice && stock.PurchasePrice > 0) {
+                card.append($('<div>').text("ราคาซื้อเดิม: " + stock.PurchasePrice.toFixed(2) + " USD"));
+            }
+            // Display Take Profit and Stop Loss Prices if available
+            if (stock.TakeProfitPrice && stock.TakeProfitPrice > 0) {
+                card.append($('<div>').text("Take Profit: " + stock.TakeProfitPrice.toFixed(2) + " USD"));
+            }
+            if (stock.StopLossPrice && stock.StopLossPrice > 0) {
+                card.append($('<div>').text("Stop Loss: " + stock.StopLossPrice.toFixed(2) + " USD"));
+            }
+
+            // Add canvas for the chart (small version)
+            var chartCanvasId = 'stockChart_' + stock.Symbol.replace(/[^a-zA-Z0-9]/g, ''); // Sanitize ID
+            card.append($('<canvas>').attr('id', chartCanvasId).addClass('stock-chart-canvas').css({ 'width': '100%', 'height': '500px', 'margin-top': '15px' }));
+
+            // Add "View Chart" button
+            var viewChartBtn = $('<button>')
+                .text('ดูกราฟ')
+                .addClass('view-chart-btn')
+                .data('stockSymbol', stock.Symbol)
+                .data('historicalPrices', stock.HistoricalPrices)
+                .on('click', function() {
+                    var symbol = $(this).data('stockSymbol');
+                    var prices = $(this).data('historicalPrices');
+                    openChartModal(symbol, prices);
+                });
+            card.append(viewChartBtn);
+
+
+            $('#cardList').append(card); // Append the card first so canvas is in DOM
+
+            // Render the small chart after the card is appended to the DOM
+            if (stock.HistoricalPrices && stock.HistoricalPrices.length > 0) {
+                renderChart(chartCanvasId, stock.HistoricalPrices, stock.Symbol);
+            }
+
+            return card;
+        }
+
+
+        function openChartModal(stockSymbol, historicalPrices) {
+            $('#modalStockSymbol').text(stockSymbol + ' Chart');
+            $('#chartModal').css('display', 'flex'); // Show the modal
+
+            // Render the chart in the modal canvas
+            renderChart('modalStockChartCanvas', historicalPrices, stockSymbol, true);
+        }
+
+        function loadStocks() {
+            var search = $('#searchInput').val();
+
+            $('#cardList').empty();
+            if (search !== "") {
+                $('#loading').show();
+
+                $.ajax({
+                    url: '@Url.Action("GetStocks")',
+                    data: { search: search },
+                    success: function (data) {
+                        $('#loading').hide();
+
+                        if (data.length === 0) {
+                            $('#cardList').append($('<div>').text("ไม่พบข้อมูล"));
+                            return;
+                        }
+                        data.forEach(function (stock, idx) {
+                            createCard(stock, idx); // Call createCard which now appends and renders chart
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        $('#loading').hide();
+                        console.error("Error loading data:", status, error, xhr.responseText);
+                        alert("เกิดข้อผิดพลาดในการโหลดข้อมูล: " + error);
+                    }
+                });
+            }
+        }
+
+        // Removed loadTopBuyStocks function as the corresponding C# action is not present.
+
+
+        $(function () {
+            /* loadStocks();*/ // Commented out as per original code
+
+            $('#btnSearch').click(function () {
+                loadStocks();
+            });
+
+            // Removed click handler for btnTopBuyStocks.
+
+            // Enter กดค้นหา
+            $('#searchInput').keypress(function (e) {
+                if (e.which == 13) {
+                    loadStocks();
+                }
+            });
+
+            // Close modal when close button is clicked
+            $('#closeModalBtn').on('click', function() {
+                $('#chartModal').css('display', 'none');
+            });
+
+            // Close modal when clicking outside the modal content
+            $('#chartModal').on('click', function(event) {
+                if ($(event.target).is('#chartModal')) {
+                    $('#chartModal').css('display', 'none');
+                }
+            });
+
+            // ตรวจสอบธีมระบบ (dark/light)
+            function updateTheme() {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    $('body').removeClass('light');
+                } else {
+                    $('body').addClass('light');
+                }
+                // Re-render charts to update colors if theme changes dynamically
+                // Iterate over all chart instances and update their colors
+                for (var id in chartInstances) {
+                    if (chartInstances.hasOwnProperty(id)) {
+                        var chartInstance = chartInstances[id];
+                        if (chartInstance) {
+                            chartInstance.options.scales.x.ticks.color = $('body').hasClass('light') ? '#121212' : 'white';
+                            chartInstance.options.scales.y.ticks.color = $('body').hasClass('light') ? '#121212' : 'white';
+                            chartInstance.options.scales.x.grid.color = $('body').hasClass('light') ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
+                            chartInstance.options.scales.y.grid.color = $('body').hasClass('light') ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.1)';
+                            chartInstance.options.plugins.legend.labels.color = $('body').hasClass('light') ? '#121212' : 'white';
+                            chartInstance.update();
+                        }
+                    }
+                }
+            }
+            updateTheme();
+            window.matchMedia('(prefers-color-scheme: dark)').addListener(updateTheme);
+        });
+    </script>
+

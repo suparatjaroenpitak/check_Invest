@@ -1,0 +1,154 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_invest\\models\\model.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|solutionrelative:check_invest\\models\\model.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_invest\\controllers\\stockcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|solutionrelative:check_invest\\controllers\\stockcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|d:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\baseproject\\steaming_music\\test\\check_invest\\views\\stock\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|solutionrelative:check_invest\\views\\stock\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_invest\\content\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|solutionrelative:check_invest\\content\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_invest\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|solutionrelative:check_invest\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_invest\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|solutionrelative:check_invest\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_invest\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|solutionrelative:check_invest\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_invest\\views\\shared\\_cardlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09701AAE-8101-4040-9C29-5B1C34C1C136}|check_Invest\\check_Invest.csproj|solutionrelative:check_invest\\views\\shared\\_cardlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\Views\\Stock\\Index.cshtml",
+              "RelativeDocumentMoniker": "check_Invest\\Views\\Stock\\Index.cshtml",
+              "ToolTip": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\Views\\Stock\\Index.cshtml",
+              "RelativeToolTip": "check_Invest\\Views\\Stock\\Index.cshtml",
+              "ViewState": "AgIAAL4AAAAAAAAAAAAAAPEAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-18T13:21:27.728Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "StockController.cs",
+              "DocumentMoniker": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\Controllers\\StockController.cs",
+              "RelativeDocumentMoniker": "check_Invest\\Controllers\\StockController.cs",
+              "ToolTip": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\Controllers\\StockController.cs",
+              "RelativeToolTip": "check_Invest\\Controllers\\StockController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAACkAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-18T13:20:48.763Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Model.cs",
+              "DocumentMoniker": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\Models\\Model.cs",
+              "RelativeDocumentMoniker": "check_Invest\\Models\\Model.cs",
+              "ToolTip": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\Models\\Model.cs*",
+              "RelativeToolTip": "check_Invest\\Models\\Model.cs*",
+              "ViewState": "AgIAAMgAAAAAAAAAAAAcwOAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-18T13:55:18.198Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Site.css",
+              "DocumentMoniker": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\Content\\Site.css",
+              "RelativeDocumentMoniker": "check_Invest\\Content\\Site.css",
+              "ToolTip": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\Content\\Site.css",
+              "RelativeToolTip": "check_Invest\\Content\\Site.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-07-19T09:22:32.619Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "_CardList.cshtml",
+              "DocumentMoniker": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\Views\\Shared\\_CardList.cshtml",
+              "RelativeDocumentMoniker": "check_Invest\\Views\\Shared\\_CardList.cshtml",
+              "ToolTip": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\Views\\Shared\\_CardList.cshtml",
+              "RelativeToolTip": "check_Invest\\Views\\Shared\\_CardList.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-18T22:09:33.765Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "check_Invest\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "check_Invest\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-18T19:12:00.68Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "check_Invest\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "check_Invest\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-18T13:55:12.501Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "RouteConfig.cs",
+              "DocumentMoniker": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\App_Start\\RouteConfig.cs",
+              "RelativeDocumentMoniker": "check_Invest\\App_Start\\RouteConfig.cs",
+              "ToolTip": "D:\\\u0E07\u0E32\u0E19\u0E40\u0E27\u0E05\u0E47\u0E1A\u0E44\u0E0B\u0E15\u0E4C \u0E40\u0E17\u0E05\u0E47\u0E21\u0E40\u0E1E\u0E25\u0E15\\BaseProject\\Steaming_music\\test\\check_Invest\\App_Start\\RouteConfig.cs",
+              "RelativeToolTip": "check_Invest\\App_Start\\RouteConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-18T13:31:15.945Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
